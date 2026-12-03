@@ -1,0 +1,96 @@
+@baseUrl = http://localhost:3000
+
+### 1. Створити цемент (POST → INSERT через Repository.save)
+# @name createCement
+POST {{baseUrl}}/materials
+Content-Type: application/json
+
+{
+  "title": "Цемент М500",
+  "price": 9.5,
+  "unitOfMeasure": "kg",
+  "weightPerUnitKg": 1,
+  "isHeavyCargo": false
+}
+
+### 2. Створити пісок
+# @name createSand
+POST {{baseUrl}}/materials
+Content-Type: application/json
+
+{
+  "title": "Пісок річковий",
+  "price": 650,
+  "unitOfMeasure": "m3",
+  "weightPerUnitKg": 1600,
+  "isHeavyCargo": true
+}
+
+### 3. Створити цеглу
+# @name createBrick
+POST {{baseUrl}}/materials
+Content-Type: application/json
+
+{
+  "title": "Цегла керамічна",
+  "price": 12.8,
+  "unitOfMeasure": "m2",
+  "weightPerUnitKg": 3.5,
+  "isHeavyCargo": false
+}
+
+### 4. Створити бетон
+# @name createConcrete
+POST {{baseUrl}}/materials
+Content-Type: application/json
+
+{
+  "title": "Бетон М300",
+  "price": 2200,
+  "unitOfMeasure": "m3",
+  "weightPerUnitKg": 2400,
+  "isHeavyCargo": true
+}
+
+### 5. Створити гіпсокартон
+# @name createDrywall
+POST {{baseUrl}}/materials
+Content-Type: application/json
+
+{
+  "title": "Гіпсокартон 12.5 мм",
+  "price": 150,
+  "unitOfMeasure": "m2",
+  "weightPerUnitKg": 8.5,
+  "isHeavyCargo": false
+}
+
+### 6. Отримати всі сутності (SELECT ... ORDER BY createdAt DESC)
+GET {{baseUrl}}/materials
+
+### 7. Отримати одну сутність за UUID
+@cementId = {{createCement.response.body.id}}
+GET {{baseUrl}}/materials/{{cementId}}
+
+### 8. Оновити ціну (PATCH → UPDATE через Repository.save)
+PATCH {{baseUrl}}/materials/{{cementId}}
+Content-Type: application/json
+
+{
+  "price": 10.25
+}
+
+### 9. Перевірити оновлене значення
+GET {{baseUrl}}/materials/{{cementId}}
+
+### 10. Видалити сутність (DELETE → Repository.delete) — 204 No Content
+DELETE {{baseUrl}}/materials/{{cementId}}
+
+### 11. Перевірити, що запис зник із загальної видачі
+GET {{baseUrl}}/materials
+
+### 12. Повторний GET видаленого ID — 404 Not Found
+GET {{baseUrl}}/materials/{{cementId}}
+
+### 13. Некоректний UUID — 400 Bad Request (ParseUUIDPipe)
+GET {{baseUrl}}/materials/123
