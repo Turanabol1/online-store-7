@@ -84,7 +84,6 @@ npm run start:dev
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: nest_store_db
     restart: unless-stopped
     environment:
       POSTGRES_USER: nest_user
